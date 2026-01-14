@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcService.Protos";
+
+package productGrpc;
+
+service ProductService {
+  rpc GetAllProducts (EmptyRequest) returns (ProductListResponse);
+  rpc GetProductById (ProductIdRequest) returns (ProductResponse);
+  rpc CreateProduct (ProductRequest) returns (ProductResponse);
+  rpc UpdateProduct (ProductRequest) returns (ProductResponse);
+  rpc DeleteProduct (ProductIdRequest) returns (DeleteResponse);
+}
+
+message EmptyRequest {}
+
+message ProductIdRequest {
+  int32 id = 1;
+}
+
+message ProductRequest {
+  int32 id = 1;
+  string name = 2;
+  string description = 3;
+  double price = 4;
+  int32 stockQuantity = 5;
+}
+
+message ProductResponse {
+  int32 id = 1;
+  string name = 2;
+  string description = 3;
+  double price = 4;
+  int32 stockQuantity = 5;
+}
+
+message ProductListResponse {
+  repeated ProductResponse products = 1;
+}
+
+message DeleteResponse {
+  bool success = 1;
+}
